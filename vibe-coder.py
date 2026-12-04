@@ -1355,21 +1355,22 @@ IMPORTANT — This is Windows (NOT Linux/macOS):
         truncated = file_size > max_bytes
         return content, truncated
 
-    # 1. Global instructions (~/.config/vibe-local/CLAUDE.md)
-    global_md = os.path.join(config.config_dir, "CLAUDE.md")
-    if os.path.isfile(global_md) and not os.path.islink(global_md):
-        try:
-            content, truncated = _load_instructions(global_md)
-            trunc_note = "\n[Note: file truncated, only first 4000 bytes loaded]" if truncated else ""
-            prompt += f"\n# Global Instructions\n{_sanitize_instructions(content)}{trunc_note}\n"
-        except Exception:
-            pass
+    # 1. Global instructions (from ~/.config/vibe-local/, .vibe-coder.json, CLAUDE.md, AGENTS.md)
+    for fname in [".vibe-coder.json", "CLAUDE.md", "AGENTS.md"]:
+        global_md = os.path.join(config.config_dir, fname)
+        if os.path.isfile(global_md) and not os.path.islink(global_md):
+            try:
+                content, truncated = _load_instructions(global_md)
+                trunc_note = "\n[Note: file truncated, only first 4000 bytes loaded]" if truncated else ""
+                prompt += f"\n# Global Instructions\n{_sanitize_instructions(content)}{trunc_note}\n"
+            except Exception:
+                pass
 
     # 2. Parent directory hierarchy → cwd (walk up from cwd to find CLAUDE.md in parent dirs)
     instruction_files = []
     search_dir = cwd
     for _ in range(10):  # max 10 levels up
-        for fname in [".vibe-coder.json", "CLAUDE.md"]:
+        for fname in [".vibe-coder.json", "CLAUDE.md", "AGENTS.md"]:
             fpath = os.path.join(search_dir, fname)
             if os.path.isfile(fpath) and not os.path.islink(fpath):
                 instruction_files.append((search_dir, fname, fpath))
