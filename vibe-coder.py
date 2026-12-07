@@ -1087,7 +1087,8 @@ class Config:
     def _validate_ollama_host(self):
         parsed = urllib.parse.urlparse(self.ollama_host)
         hostname = parsed.hostname or ""
-        allowed = {"localhost", "127.0.0.1", "::1", "[::1]"}
+        additional_allowed = os.environ.get("OLLAMA_HOST_ALLOW")
+        allowed = {"localhost", "127.0.0.1", "::1", "[::1]", f"{additional_allowed}"}
         if hostname not in allowed:
             print(f"{C.YELLOW}Warning: OLLAMA_HOST '{hostname}' is not localhost. "
                   f"Resetting to localhost for security.{C.RESET}", file=sys.stderr)
