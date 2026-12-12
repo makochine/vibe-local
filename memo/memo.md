@@ -95,6 +95,64 @@ vibe-coder は以下のクラスを持っている。
 - ParallelAgentTool
 - PermissionMgr  
 
+## クラス詳細  
+
+### Session クラス  
+
+#### メソッド 
+
+
+| 名称 | 概要 | 備考 |
+|------|------|------|
+| __init__ |  |  |
+| set_client |  |  |
+| _project_index_path |  |  |
+| _load_project_index |  |  | 
+| _save_project_index |  |  | 
+| _cwd_hash |  |  | 
+| get_project_session |  |  | 
+| _estimate_tokens |  |  | 
+| _enforce_max_messages |  |  | 
+| _recalculate_tokens |  |  | 
+| add_user_message |  |  | 
+| add_system_note |  |  | 
+| add_rag_context |  |  | 
+| add_assistant_message |  |  | 
+| _parse_image_marker |  |  | 
+| add_tool_results |  |  | 
+| get_token_estimate |  |  | 
+| _summarize_old_messages |  |  | 
+| compact_if_needed |  |  | 
+| save |  |  | 
+| load |  |  | 
+| list_sessions |  |  | 
+|  |  |  | 
+|  |  |  | 
+|  |  |  | 
+|  |  |  | 
+|  |  |  | 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
